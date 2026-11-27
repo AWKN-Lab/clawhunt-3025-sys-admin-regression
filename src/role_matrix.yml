@@ -1,0 +1,59 @@
+# 角色矩阵种子（ClawHunt #3025 样品，任务编码 S2-IAM-030）。
+# 只用虚构测试数据，不含任何真实个人信息或企业信息。
+# sys_admin（系统管理员，org 级）仅拥有 5 个允许权限点；
+# 权限点注册表共 36 个权限点：5 个允许 + 31 个禁止；
+# 其中 crm. / opp. / lead. 开头的业务权限点共 14 个（职责分离）。
+roles:
+  sys_admin:
+    scope: org
+    permissions:
+      - iam.user.read
+      - iam.user.manage
+      - iam.role.assign
+      - sys.config.manage
+      - audit.log.read
+  staff:
+    scope: org
+    permissions: []
+registry:
+  # 允许项（期望 200）
+  - {name: iam.user.read, allowed_for_sys_admin: true}
+  - {name: iam.user.manage, allowed_for_sys_admin: true}
+  - {name: iam.role.assign, allowed_for_sys_admin: true}
+  - {name: sys.config.manage, allowed_for_sys_admin: true}
+  - {name: audit.log.read, allowed_for_sys_admin: true}
+  # 禁止项（期望 403）：crm. 开头 6 个
+  - {name: crm.customer.read, allowed_for_sys_admin: false}
+  - {name: crm.customer.manage, allowed_for_sys_admin: false}
+  - {name: crm.contract.read, allowed_for_sys_admin: false}
+  - {name: crm.contract.sign, allowed_for_sys_admin: false}
+  - {name: crm.visit.read, allowed_for_sys_admin: false}
+  - {name: crm.visit.manage, allowed_for_sys_admin: false}
+  # 禁止项：opp. 开头 4 个
+  - {name: opp.deal.read, allowed_for_sys_admin: false}
+  - {name: opp.deal.manage, allowed_for_sys_admin: false}
+  - {name: opp.pipeline.read, allowed_for_sys_admin: false}
+  - {name: opp.pipeline.manage, allowed_for_sys_admin: false}
+  # 禁止项：lead. 开头 4 个
+  - {name: lead.read, allowed_for_sys_admin: false}
+  - {name: lead.manage, allowed_for_sys_admin: false}
+  - {name: lead.assign, allowed_for_sys_admin: false}
+  - {name: lead.import, allowed_for_sys_admin: false}
+  # 禁止项：其余 17 个
+  - {name: iam.role.create, allowed_for_sys_admin: false}
+  - {name: iam.role.delete, allowed_for_sys_admin: false}
+  - {name: iam.org.manage, allowed_for_sys_admin: false}
+  - {name: sys.backup.manage, allowed_for_sys_admin: false}
+  - {name: sys.secret.read, allowed_for_sys_admin: false}
+  - {name: audit.log.delete, allowed_for_sys_admin: false}
+  - {name: finance.invoice.read, allowed_for_sys_admin: false}
+  - {name: finance.invoice.manage, allowed_for_sys_admin: false}
+  - {name: hr.payroll.read, allowed_for_sys_admin: false}
+  - {name: hr.attendance.manage, allowed_for_sys_admin: false}
+  - {name: knowledge.doc.read, allowed_for_sys_admin: false}
+  - {name: knowledge.doc.publish, allowed_for_sys_admin: false}
+  - {name: resource.match.read, allowed_for_sys_admin: false}
+  - {name: resource.match.manage, allowed_for_sys_admin: false}
+  - {name: wechat.member.read, allowed_for_sys_admin: false}
+  - {name: wechat.message.send, allowed_for_sys_admin: false}
+  - {name: dashboard.admin.read, allowed_for_sys_admin: false}

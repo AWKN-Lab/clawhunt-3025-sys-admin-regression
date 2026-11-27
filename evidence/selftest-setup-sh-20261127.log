@@ -1,0 +1,26 @@
+== 1/3 pytest ==
+...............................................                          [100%]
+47 passed in 1.11s
+== 2/3 mutation check ==
+A-phase: 47 passed in 1.18s
+M1-allow-all: returncode=1 restored_sha_ok=True
+M2-disable-self-assign-guard: returncode=1 restored_sha_ok=True
+M3-disable-step-up-gate: returncode=1 restored_sha_ok=True
+C-phase: 47 passed in 1.29s
+MUTATION CHECK: PASS (mutants caught 3/3)
+== 3/3 MANIFEST check ==
+./.gitignore: OK
+./README.md: OK
+./evidence/mutation-check-20261127.log: OK
+./evidence/pytest-20261127.log: OK
+./requirements.txt: OK
+./scripts/mutation_check.py: OK
+./setup.sh: OK
+./src/__init__.py: OK
+./src/api.py: OK
+./src/iam.py: OK
+./src/role_matrix.yml: OK
+./src/stubs.py: OK
+./tests/conftest.py: OK
+./tests/test_role_sys_admin.py: OK
+SELFTEST: PASS

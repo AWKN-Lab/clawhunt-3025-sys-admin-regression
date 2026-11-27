@@ -1,0 +1,6 @@
+A-phase: 47 passed in 0.48s
+M1-allow-all: returncode=1 restored_sha_ok=True
+M2-disable-self-assign-guard: returncode=1 restored_sha_ok=True
+M3-disable-step-up-gate: returncode=1 restored_sha_ok=True
+C-phase: 47 passed in 0.47s
+MUTATION CHECK: PASS (mutants caught 3/3)
